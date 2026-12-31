@@ -24,5 +24,10 @@ target_include_directories(imgui PUBLIC
 
 target_link_libraries(imgui PUBLIC d3d11)
 
-add_executable(dejavu src/main.cpp)
+add_executable(dejavu 
+    src/main.cpp 
+    src/ui/ui.cpp
+    src/platform/gui.cpp
+)
+target_include_directories(dejavu PRIVATE src)
 target_link_libraries(dejavu PRIVATE imgui)
