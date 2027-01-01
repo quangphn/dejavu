@@ -3,6 +3,7 @@
 #include "app_state.h"
 #include "imgui.h"
 #include "portable-file-dialogs.h"
+#include "IconsFontAwesome5.h"
 
 #include <filesystem>
 namespace fs = std::filesystem;
@@ -114,6 +115,7 @@ static void DrawConvertWindow(AppState& app) {
 
         if (ImGui::Button("Process Files")) {
             fs::path outputDir = fs::u8path(app.outputDirectory);
+            app.outputFiles.clear();
             for (const auto& file : app.inputFiles) {
                 fs::path input = fs::u8path(file);
                 fs::path output = outputDir / input.filename();
@@ -123,17 +125,18 @@ static void DrawConvertWindow(AppState& app) {
             }
         }
 
+        ImGui::EndDisabled();
+
         for (const auto& file : app.outputFiles) {
             ImGui::PushID(file.c_str());
-            if (ImGui::ArrowButton("##play", ImGuiDir_Right)) {
+            const float size = ImGui::GetFrameHeight();
+            if (ImGui::Button(ICON_FA_PLAY, ImVec2(size, size))) {
                 Audio::Play(file.c_str());
             }
             ImGui::SameLine();
             ImGui::Text("%s", file.c_str());
             ImGui::PopID();
         }
-
-        ImGui::EndDisabled();
     }
 
     ImGui::End();

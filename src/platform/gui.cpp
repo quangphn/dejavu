@@ -1,9 +1,13 @@
 #include "platform/gui.h"
+#include "platform/paths.h"
 #include "imgui.h"
 #include "imgui_impl_win32.h"
 #include "imgui_impl_dx11.h"
 #include <d3d11.h>
 #include <tchar.h>
+#include <iostream>
+
+#include "IconsFontAwesome5.h"
 
 // Platform data
 static HWND hwnd = nullptr;
@@ -173,6 +177,28 @@ bool GUI::Init() {
     //io.Fonts->AddFontFromFileTTF("../../misc/fonts/Cousine-Regular.ttf");
     //ImFont* font = io.Fonts->AddFontFromFileTTF("c:\\Windows\\Fonts\\ArialUni.ttf");
     //IM_ASSERT(font != nullptr);
+
+    // Default font
+    ImFontConfig defaultConfig;
+    defaultConfig.SizePixels = 16.0f;
+
+    io.Fonts->AddFontDefault(&defaultConfig);
+
+    // Font Awesome
+    const auto fontPath =
+        Paths::ExecutableDirectory() / "assets" / "fonts" / "fa-solid-900.ttf";
+
+    ImFontConfig iconConfig;
+    iconConfig.MergeMode = true;
+    iconConfig.PixelSnapH = true;
+    iconConfig.ExtraSizeScale = 0.75f;
+    iconConfig.GlyphOffset = ImVec2(0.0f, -1.0f);
+
+    io.Fonts->AddFontFromFileTTF(
+        fontPath.string().c_str(),
+        16.0f,
+        &iconConfig
+    );
 
     return true;
 }

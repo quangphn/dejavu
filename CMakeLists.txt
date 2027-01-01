@@ -63,6 +63,7 @@ add_executable(dejavu
 target_include_directories(dejavu PRIVATE 
     src
     "${CMAKE_SOURCE_DIR}/external/portable-file-dialogs"
+    "${CMAKE_SOURCE_DIR}/external/icon-font"
 )
 target_link_libraries(dejavu PRIVATE imgui)
 
@@ -82,5 +83,17 @@ add_custom_command(
         "$<TARGET_FILE_DIR:dejavu>/ffplay.exe"
 
     COMMENT "Copying FFmpeg executables"
+    VERBATIM
+)
+
+# Copy application assets
+add_custom_command(
+    TARGET dejavu POST_BUILD
+
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_SOURCE_DIR}/assets"
+        "$<TARGET_FILE_DIR:dejavu>/assets"
+
+    COMMENT "Copying application assets"
     VERBATIM
 )
