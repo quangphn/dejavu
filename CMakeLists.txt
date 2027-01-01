@@ -58,6 +58,7 @@ add_executable(dejavu
     src/ui/ui.cpp
     src/platform/gui.cpp
     src/platform/paths.cpp
+    src/audio/audio.cpp
 )
 target_include_directories(dejavu PRIVATE src)
 target_link_libraries(dejavu PRIVATE imgui)
