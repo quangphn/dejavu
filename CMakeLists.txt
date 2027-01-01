@@ -5,6 +5,26 @@ project(dejavu LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+# Download ffmpeg if necessary
+
+include(FetchContent)
+set(FETCHCONTENT_QUIET OFF)
+
+if(IS_DIRECTORY ${CMAKE_SOURCE_DIR}/external/ffmpeg)
+    message(STATUS "FFmpeg folder exists!")
+else()
+    message(STATUS "Folder does not exist, downloading now...")
+    FetchContent_Declare(
+        ffmpeg 
+        URL "https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-win64-gpl.zip"
+        SOURCE_DIR "${CMAKE_SOURCE_DIR}/external/ffmpeg"
+        DOWNLOAD_EXTRACT_TIMESTAMP TRUE
+    )
+    FetchContent_MakeAvailable(ffmpeg)
+endif()
+
+# Set up Dear ImGui
+
 set(IMGUI_DIR ${CMAKE_SOURCE_DIR}/external/imgui)
 
 add_library(imgui STATIC
