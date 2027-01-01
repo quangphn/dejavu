@@ -64,6 +64,7 @@ target_include_directories(dejavu PRIVATE
     src
     "${CMAKE_SOURCE_DIR}/external/portable-file-dialogs"
     "${CMAKE_SOURCE_DIR}/external/icon-font"
+    "${CMAKE_SOURCE_DIR}/external/miniaudio"
 )
 target_link_libraries(dejavu PRIVATE imgui)
 
