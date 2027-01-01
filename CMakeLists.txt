@@ -60,7 +60,10 @@ add_executable(dejavu
     src/platform/paths.cpp
     src/audio/audio.cpp
 )
-target_include_directories(dejavu PRIVATE src)
+target_include_directories(dejavu PRIVATE 
+    src
+    "${CMAKE_SOURCE_DIR}/external/portable-file-dialogs"
+)
 target_link_libraries(dejavu PRIVATE imgui)
 
 add_custom_command(
