@@ -59,6 +59,7 @@ add_executable(dejavu
     src/platform/gui.cpp
     src/platform/paths.cpp
     src/audio/audio.cpp
+    src/audio/player.cpp
 )
 target_include_directories(dejavu PRIVATE 
     src

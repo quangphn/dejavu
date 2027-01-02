@@ -1,5 +1,6 @@
 #include "ui/ui.h"
 #include "audio/audio.h"
+#include "audio/player.h"
 #include "app_state.h"
 #include "imgui.h"
 #include "portable-file-dialogs.h"
@@ -8,7 +9,7 @@
 #include <filesystem>
 namespace fs = std::filesystem;
 
-static void DrawSettings(AppState& app) {
+static void DrawSettings(AppState& app, Audio::Player& player) {
     if (!app.showSettings) return;
 
     ImGui::SetNextWindowSize(ImVec2(350, 200), ImGuiCond_FirstUseEver);
@@ -16,7 +17,9 @@ static void DrawSettings(AppState& app) {
     if (ImGui::Begin("Settings", &app.showSettings)) {
         ImGui::Text("Audio");
         ImGui::Separator();
-        ImGui::SliderFloat("Volume", &app.volume, 0.0f, 1.0f);
+        if (ImGui::SliderFloat("Volume", &app.volume, 0.0f, 1.0f)) {
+            player.SetVolume(app.volume);
+        }
         ImGui::Spacing();
         ImGui::Text("Display");
         ImGui::Separator();
@@ -73,7 +76,7 @@ static void DrawDiagnostics(AppState& app) {
     ImGui::End();
 }
 
-static void DrawConvertWindow(AppState& app) {
+static void DrawConvertWindow(AppState& app, Audio::Player& player) {
     if (!app.showConvert) return;
 
     ImGui::SetNextWindowSize(ImVec2(1000, 450), ImGuiCond_Appearing);
@@ -131,7 +134,7 @@ static void DrawConvertWindow(AppState& app) {
             ImGui::PushID(file.c_str());
             const float size = ImGui::GetFrameHeight();
             if (ImGui::Button(ICON_FA_PLAY, ImVec2(size, size))) {
-                Audio::Play(file.c_str());
+                player.Play(file.c_str());
             }
             ImGui::SameLine();
             ImGui::Text("%s", file.c_str());
@@ -142,9 +145,9 @@ static void DrawConvertWindow(AppState& app) {
     ImGui::End();
 }
 
-void DrawUI(AppState& app) {
+void DrawUI(AppState& app, Audio::Player& player) {
     DrawControlPanel(app);
-    DrawSettings(app);
+    DrawSettings(app, player);
     DrawDiagnostics(app);
-    DrawConvertWindow(app);
+    DrawConvertWindow(app, player);
 }
